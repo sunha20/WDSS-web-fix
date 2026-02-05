@@ -332,15 +332,25 @@ export default function Navbar({ transparent: propTransparent = false }) {
         <div className="relative group">
           <button
             onClick={async () => {
+              // 1. GCS 세션
+              const response = await client.post('/gcs/session/start');
+              const session = response.data;
+
+              if (session.status === 'waiting') {
+                alert(session.message);
+                return;
+              }
+
+              // 2. JSON 생성
               if (api?.handleJsonGeneration) {
                 const jsonUrl = await api.handleJsonGeneration();
                 if (jsonUrl) {
                   setLastJsonUrl(jsonUrl);
                   setJsonBuilt(true);
+
+                  // 3. Unity 실행
                   showUnity();
                 }
-              } else {
-                alert("JSON 생성 기능을 사용할 수 없습니다.");
               }
             }}
             className="
