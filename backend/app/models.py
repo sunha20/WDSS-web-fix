@@ -1,7 +1,6 @@
 import uuid
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.dialects.postgresql import UUID  # PostgreSQL의 UUID 타입
-from .database import Base
 
 
 class Scene(Base):
