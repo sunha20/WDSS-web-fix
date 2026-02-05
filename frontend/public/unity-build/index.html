@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en-us">
-
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -12,46 +11,44 @@
     }
   </style>
 </head>
-
 <body style="text-align: center; padding: 0; border: 0; margin: 0;">
   <canvas id="unity-canvas" width=1920 height=1080 tabindex="-1"
     style="background: #1F1F20"></canvas>
-  <script src="Build/WebBuild.loader.js"></script>
+
+  <!-- ⭐ 파일 이름 수정 -->
+  <script src="Build/unity-build.loader.js"></script>
+
   <script>
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-      // Mobile device style: fill the whole browser client area with the game canvas:
       var meta = document.createElement('meta');
       meta.name = 'viewport';
       meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
       document.getElementsByTagName('head')[0].appendChild(meta);
-
       var canvas = document.querySelector("#unity-canvas");
       canvas.style.width = "100%";
       canvas.style.height = "100%";
       canvas.style.position = "fixed";
-
       document.body.style.textAlign = "left";
-
     }
 
     createUnityInstance(document.querySelector("#unity-canvas"), {
-      arguments: [],
-      dataUrl: "Build/WebBuild.data.gz",
-      frameworkUrl: "Build/WebBuild.framework.js.gz",
-        codeUrl: "Build/WebBuild.wasm.gz",
-        streamingAssetsUrl: "StreamingAssets",
+      dataUrl: "Build/unity-build.data.gz",
+      frameworkUrl: "Build/unity-build.framework.js.gz",
+      codeUrl: "Build/unity-build.wasm.gz",
+      streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "DroneShow",
       productVersion: "1.0",
-        // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
-        // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
-      }).then((unityInstance) => {
-        window.unityApp = unityInstance;
-        window.unityApp.SendMessage('GCS', 'OnWebAppReady');  // 유니티의 gcs에게 unityApp을 생성 완료했다는 메세지 전송
-      }).catch((message) => {
-        alert(message);
-      });
+    }).then((unityInstance) => {
+      // ⭐ 전역 저장
+      window.unityInstance = unityInstance;
+
+      // 기존 코드 유지
+      window.unityApp = unityInstance;
+      window.unityApp.SendMessage('GCS', 'OnWebAppReady');
+    }).catch((message) => {
+      alert(message);
+    });
   </script>
 </body>
-
 </html>
