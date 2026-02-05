@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from app.routers import auth, scene, websocket, project, image_router
+from app.routers import auth, scene, websocket, project, image_router, gcs_session
 from app.db.database import init_db, close_db
 from starlette.middleware.base import BaseHTTPMiddleware
 from app.config import create_upload_directories
@@ -42,6 +42,7 @@ app.include_router(
 
 app.include_router(image_router.router)
 app.include_router(websocket.router)
+app.include_router(gcs_session.router)
 
 app.mount(
     "/uploads",
