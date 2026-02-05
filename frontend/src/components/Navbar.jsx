@@ -349,7 +349,7 @@ export default function Navbar({ transparent: propTransparent = false }) {
                   setJsonBuilt(true);
 
                   // 3. Unity 실행
-                  showUnity();
+                  showUnity(session.gcs_url, session.session_id);
                 }
               }
             }}
